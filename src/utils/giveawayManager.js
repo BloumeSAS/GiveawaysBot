@@ -1,4 +1,4 @@
-const { Message, User, Channel } = require('bloumechat');
+const { Message, User, Channel } = require('@bloume/chat');
 const { createEmbed } = require('./embed');
 const {
   getGiveaways,
@@ -11,10 +11,10 @@ const activeTimers = new Map();
 
 /**
  * Safely fetches a channel from cache, guild categories fetch, or skeleton instantiation.
- * @param {import('bloumechat').BloumeChat} client 
+ * @param {import('@bloume/chat').BloumeChat} client 
  * @param {string} channelId 
  * @param {string} serverId 
- * @returns {Promise<import('bloumechat').Channel>}
+ * @returns {Promise<import('@bloume/chat').Channel>}
  */
 async function safelyFetchChannel(client, channelId, serverId) {
   let channel = client.channels.cache.get(channelId);
@@ -41,7 +41,7 @@ async function safelyFetchChannel(client, channelId, serverId) {
 
 /**
  * Safely retrieves the server name from cache or by fetching all guilds
- * @param {import('bloumechat').BloumeChat} client
+ * @param {import('@bloume/chat').BloumeChat} client
  * @param {string} serverId
  * @returns {Promise<string>}
  */
@@ -60,11 +60,11 @@ async function safelyGetServerName(client, serverId) {
 
 /**
  * Fetches the Message object for a giveaway.
- * @param {import('bloumechat').BloumeChat} client 
+ * @param {import('@bloume/chat').BloumeChat} client 
  * @param {string} channelId 
  * @param {string} serverId 
  * @param {string} messageId 
- * @returns {Promise<import('bloumechat').Message>}
+ * @returns {Promise<import('@bloume/chat').Message>}
  */
 async function fetchGiveawayMessage(client, channelId, serverId, messageId) {
   try {
@@ -97,7 +97,7 @@ async function fetchGiveawayMessage(client, channelId, serverId, messageId) {
 /**
  * Ends a giveaway, draws winners, edits the embed, announces in the channel, and sends DMs.
  * Resilient to offline states, high latency, and network lags.
- * @param {import('bloumechat').BloumeChat} client 
+ * @param {import('@bloume/chat').BloumeChat} client 
  * @param {string} messageId 
  * @param {boolean} [force=false] Force immediate end, ignoring timer checks
  */
@@ -225,7 +225,7 @@ async function endGiveaway(client, messageId, force = false) {
 
 /**
  * Draws new winners for an ended giveaway
- * @param {import('bloumechat').BloumeChat} client 
+ * @param {import('@bloume/chat').BloumeChat} client 
  * @param {string} messageId 
  * @returns {Promise<boolean>} Success status
  */
@@ -322,7 +322,7 @@ async function rerollGiveaway(client, messageId) {
 /**
  * Schedules the end of a giveaway.
  * If the scheduled end time is in the past, ends it immediately.
- * @param {import('bloumechat').BloumeChat} client 
+ * @param {import('@bloume/chat').BloumeChat} client 
  * @param {object} giveaway 
  */
 function scheduleGiveaway(client, giveaway) {

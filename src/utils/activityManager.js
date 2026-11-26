@@ -4,7 +4,7 @@
 
 /**
  * Updates the bot's rich presence activity to display the current server count.
- * @param {import('bloumechat').BloumeChat} client 
+ * @param {import('@bloume/chat').BloumeChat} client 
  */
 function updateActivity(client) {
   try {

@@ -4,8 +4,8 @@ const { updateActivity } = require('../utils/activityManager');
 /**
  * Handles guildCreate events.
  * Fired when the bot joins a new server.
- * @param {import('bloumechat').BloumeChat} client 
- * @param {import('bloumechat').Guild} guild The guild joined
+ * @param {import('@bloume/chat').BloumeChat} client 
+ * @param {import('@bloume/chat').Guild} guild The guild joined
  */
 module.exports = async (client, guild) => {
   try {

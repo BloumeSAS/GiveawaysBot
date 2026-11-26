@@ -2,7 +2,7 @@ const { getGiveaways, scheduleGiveaway } = require('../utils/giveawayManager');
 const { updateActivity } = require('../utils/activityManager');
 
 /**
- * @param {import('bloumechat').BloumeChat} client 
+ * @param {import('@bloume/chat').BloumeChat} client 
  */
 module.exports = (client) => {
   console.log(`========================================`);

@@ -3,8 +3,8 @@ const { updateActivity } = require('../utils/activityManager');
 /**
  * Handles guildDelete events.
  * Fired when the bot leaves a server, gets kicked, or the server is deleted.
- * @param {import('bloumechat').BloumeChat} client 
- * @param {import('bloumechat').Guild | object} guild The guild object or raw event data payload
+ * @param {import('@bloume/chat').BloumeChat} client 
+ * @param {import('@bloume/chat').Guild | object} guild The guild object or raw event data payload
  */
 module.exports = async (client, guild) => {
   try {

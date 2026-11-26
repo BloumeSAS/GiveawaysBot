@@ -3,7 +3,7 @@ const { updateActivity } = require('../utils/activityManager');
 /**
  * Handles reconnect events.
  * Fired when the bot successfully reconnects to BloumeChat.
- * @param {import('bloumechat').BloumeChat} client 
+ * @param {import('@bloume/chat').BloumeChat} client 
  */
 module.exports = async (client) => {
   try {

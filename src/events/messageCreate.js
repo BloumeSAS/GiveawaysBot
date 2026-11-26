@@ -2,8 +2,8 @@ const { createEmbed } = require('../utils/embed');
 const { hasAdminAccess } = require('../utils/permissionCheck');
 
 /**
- * @param {import('bloumechat').BloumeChat} client 
- * @param {import('bloumechat').Message} message 
+ * @param {import('@bloume/chat').BloumeChat} client 
+ * @param {import('@bloume/chat').Message} message 
  */
 module.exports = async (client, message) => {
   // Ignore messages from bots
@@ -30,7 +30,7 @@ module.exports = async (client, message) => {
   if (message.serverId) {
     try {
       const botMember = await client.members.fetch(message.serverId, client.user.id);
-      const { PermissionFlags } = require('bloumechat');
+      const { PermissionFlags } = require('@bloume/chat');
       if (botMember) {
         const canView = botMember.hasPermission(PermissionFlags.VIEW_CHANNELS);
         const canSend = botMember.hasPermission(PermissionFlags.SEND_MESSAGES);
